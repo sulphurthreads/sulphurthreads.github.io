@@ -33,6 +33,7 @@
     try { localStorage.removeItem(STORE); } catch (e) {}
     closeDrawer(); $("list").innerHTML = ""; rows = [];
     showPanel(false);
+    ["adm-badge-rep", "adm-badge-fb"].forEach(function (id) { var b = $(id); if (b) b.hidden = true; });
   }
 
   function parseDate(s) { var d = new Date(s); return isNaN(d) ? null : d; }
@@ -225,10 +226,10 @@
       if (r.status === 200) {
         adminKey = k; $("key").value = "";
         try { localStorage.setItem(STORE, k); } catch (x) {}
-        showPanel(true); load();
+        showPanel(true); load(); if (window.SuiAdminNav) SuiAdminNav.refresh(k);
       } else { err.textContent = r.status === 403 ? "Wrong key" : "Sign-in failed (HTTP " + r.status + ")."; err.hidden = false; }
     }).catch(function () { err.textContent = "Could not reach the server."; err.hidden = false; })
       .then(function () { btn.disabled = false; btn.textContent = "Sign in"; });
   };
-  if (adminKey) { showPanel(true); load(); } else showPanel(false);
+  if (adminKey) { showPanel(true); load(); if (window.SuiAdminNav) SuiAdminNav.refresh(adminKey); } else showPanel(false);
 })();

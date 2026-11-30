@@ -525,3 +525,19 @@ table.cmd-table td:not(:first-child) code { white-space: normal; overflow-wrap: 
 .card.mod .card-foot code { white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 900px) { .pitch { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .pitch, .mod-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Shared admin header (Reports | Feedback) -- used by admin/index.html and feedback-report.html */
+.adm-nav { display: flex; align-items: stretch; gap: 4px; align-self: stretch; margin-left: 8px; }
+.adm-tab { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 14px; font-weight: 600; color: var(--ink-soft); border-bottom: 2px solid transparent; margin-bottom: -13px; padding-bottom: 12px; padding-top: 12px; text-decoration: none; transition: color 0.15s ease, border-color 0.15s ease; }
+.adm-tab:hover { color: var(--ink); text-decoration: none; border-bottom-color: var(--line); }
+.adm-tab.is-active { color: var(--ink); border-bottom-color: var(--gold, var(--accent)); }
+.adm-tab:focus-visible { outline: 2px solid var(--gold, var(--accent)); outline-offset: -2px; }
+.adm-badge { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: var(--gold, var(--accent)); color: var(--bg); font-size: 11px; font-weight: 700; line-height: 17px; text-align: center; }
+.adm-badge[hidden] { display: none; }
+.adm-signout { margin-left: auto; }
+.adm-signin { max-width: 380px; margin: 12vh auto 0; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+.adm-signin img { width: 56px; height: 56px; object-fit: contain; }
+.adm-signin h1 { font-size: 22px; margin: 12px 0 4px; }
+.adm-signin p { color: var(--ink-soft); font-size: 14px; margin: 0 0 16px; }
+.adm-signin input { width: 100%; box-sizing: border-box; margin-bottom: 12px; }
+@media (max-width: 640px) { .adm-tab { padding: 12px 10px; } }

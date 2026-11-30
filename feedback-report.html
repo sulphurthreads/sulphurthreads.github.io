@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Feedback report — SulphurUI</title>
 <link rel="icon" type="image/png" href="favicon-sui.png">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
 <link rel="stylesheet" href="admin/admin.css?v=1">
 </head>
 <body>
@@ -14,19 +14,26 @@
 <header class="ad-top">
   <div class="inner">
     <a class="ad-brand" href="index.html"><img src="sui-mark-96.png" alt="">Sulphur<em>UI</em></a>
-    <span class="ad-crumb">Feedback report</span>
-    <a class="ad-btn" href="admin/">Bug reports</a>
+    <nav class="adm-nav" aria-label="Admin sections">
+      <a class="adm-tab" href="admin/">Reports <span class="adm-badge" id="adm-badge-rep" hidden></span></a>
+      <a class="adm-tab is-active" href="feedback-report.html" aria-current="page">Feedback <span class="adm-badge" id="adm-badge-fb" hidden></span></a>
+    </nav>
     <span class="spacer"></span>
     <a class="ad-btn" id="fr-csv" href="#" hidden>Export CSV</a>
+    <button class="ad-btn" id="signout" type="button">Sign out</button>
   </div>
 </header>
 
 <main class="ad-main">
 
-  <section class="fr-denied" id="fr-denied" hidden>
-    <img src="sui-logo.png" alt="SulphurUI" width="64" height="64">
-    <h1>Admin key needed</h1>
-    <p>Open this page as <code>feedback-report.html?key=YOUR_KEY</code>. The server answers 403 without the right key.</p>
+  <section class="adm-signin" id="fr-denied" hidden>
+    <img src="sui-logo.png" alt="SulphurUI" width="56" height="56">
+    <h1>Feedback admin</h1>
+    <p id="fr-signin-msg">Sign in with the admin key.</p>
+    <form id="fr-signin-form" autocomplete="off" novalidate>
+      <input class="ad-input" id="fr-key" type="password" autocomplete="current-password" aria-label="Admin key" required>
+      <button class="ad-btn ad-btn-primary" type="submit">Sign in</button>
+    </form>
   </section>
 
   <div id="fr-panel" hidden>
@@ -58,6 +65,7 @@
 </main>
 
 <script src="modules.js?v=1"></script>
+<script src="admin/nav.js?v=1"></script>
 <script>
 (function () {
   var MODS = window.SUI_MODULES || {}, ACTS = window.SUI_ACTIVITIES || {};
@@ -66,7 +74,19 @@
   var key = new URLSearchParams(location.search).get("key") || (function () { try { return localStorage.getItem("sulphurAdminKey") || ""; } catch (e) { return ""; } })();
   var $ = function (id) { return document.getElementById(id); };
 
-  function denied() { $("fr-loading").hidden = true; $("fr-denied").hidden = false; }
+  function denied(msg) {
+    $("fr-loading").hidden = true; $("fr-panel").hidden = true; $("fr-csv").hidden = true; $("fr-denied").hidden = false;
+    $("fr-signin-msg").textContent = msg || "Sign in with the admin key.";
+    ["adm-badge-rep", "adm-badge-fb"].forEach(function (id) { $(id).hidden = true; });
+  }
+  $("signout").onclick = function () { try { localStorage.removeItem("sulphurAdminKey"); } catch (e) {} history.replaceState(null, "", location.pathname); key = ""; denied(); };
+  $("fr-signin-form").onsubmit = function (e) {
+    e.preventDefault();
+    var k = $("fr-key").value.trim();
+    if (!k) return denied("Enter the admin key.");
+    try { localStorage.setItem("sulphurAdminKey", k); } catch (x) {}
+    location.href = location.pathname;
+  };
   if (!key) return denied();
 
   function bars(el, items, nameOf) {
@@ -87,6 +107,13 @@
     .then(function (d) {
       $("fr-loading").hidden = true; $("fr-panel").hidden = false;
       var csv = $("fr-csv"); csv.href = API + "?format=csv&key=" + encodeURIComponent(key); csv.hidden = false;
+      var latest = 0; (d.recent || []).forEach(function (x) { if (x.id > latest) latest = x.id; });
+      if (window.SuiAdminNav) {
+        // recent only lists commented rows; ask the count endpoint for the true latest id
+        fetch(API + "?count=1&key=" + encodeURIComponent(key), { cache: "no-store" }).then(function (r) { return r.json(); })
+          .then(function (c) { SuiAdminNav.markFeedbackSeen(c.latest_id || latest); SuiAdminNav.refresh(key); })
+          .catch(function () {});
+      }
       $("fr-total").textContent = d.total;
       $("fr-avg").textContent = d.average == null ? "–" : d.average.toFixed(2);
       $("fr-top-fav").textContent = d.favourites.length ? modName(d.favourites[0].k) : "–";
@@ -112,7 +139,7 @@
       });
     })
     .catch(function (e) {
-      if (e.message === "denied") return denied();
+      if (e.message === "denied") return denied("That key was rejected. Try again.");
       $("fr-loading").textContent = "Could not load the report (" + e.message + ").";
     });
 })();

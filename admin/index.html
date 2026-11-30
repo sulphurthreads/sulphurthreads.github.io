@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Reports Admin — SulphurUI</title>
 <link rel="icon" type="image/png" href="../favicon-sui.png">
-<link rel="stylesheet" href="../styles.css?v=28">
+<link rel="stylesheet" href="../styles.css?v=29">
 <link rel="stylesheet" href="admin.css?v=1">
 </head>
 <body>
@@ -30,10 +30,11 @@
   <header class="ad-top">
     <div class="inner">
       <a class="ad-brand" href="../index.html"><img src="../sui-mark-96.png" alt="">Sulphur<em>UI</em></a>
-      <span class="ad-crumb">Reports</span>
-      <a class="ad-btn" href="../feedback-report.html">Feedback</a>
-      <span class="spacer"></span>
-      <button class="ad-btn" id="signout" type="button">Sign out</button>
+      <nav class="adm-nav" aria-label="Admin sections">
+        <a class="adm-tab is-active" href="./" aria-current="page">Reports <span class="adm-badge" id="adm-badge-rep" hidden></span></a>
+        <a class="adm-tab" href="../feedback-report.html">Feedback <span class="adm-badge" id="adm-badge-fb" hidden></span></a>
+      </nav>
+      <button class="ad-btn adm-signout" id="signout" type="button">Sign out</button>
     </div>
   </header>
 
@@ -109,6 +110,7 @@
 
 <div class="ad-toast" id="toast" role="status"></div>
 
-<script src="admin.js?v=1"></script>
+<script src="nav.js?v=1"></script>
+<script src="admin.js?v=2"></script>
 </body>
 </html>
