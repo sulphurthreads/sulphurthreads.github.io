@@ -15,6 +15,7 @@
   <div class="inner">
     <a class="ad-brand" href="index.html"><img src="sui-mark-96.png" alt="">Sulphur<em>UI</em></a>
     <span class="ad-crumb">Feedback report</span>
+    <a class="ad-btn" href="admin/">Bug reports</a>
     <span class="spacer"></span>
     <a class="ad-btn" id="fr-csv" href="#" hidden>Export CSV</a>
   </div>
@@ -62,7 +63,7 @@
   var MODS = window.SUI_MODULES || {}, ACTS = window.SUI_ACTIVITIES || {};
   var ON_PAGES = /pages\.dev$/.test(location.hostname) || location.hostname === "localhost" || location.hostname === "127.0.0.1";
   var API = (ON_PAGES ? "" : "https://sulphur-addons.pages.dev") + "/api/feedback-report";
-  var key = new URLSearchParams(location.search).get("key") || "";
+  var key = new URLSearchParams(location.search).get("key") || (function () { try { return localStorage.getItem("sulphurAdminKey") || ""; } catch (e) { return ""; } })();
   var $ = function (id) { return document.getElementById(id); };
 
   function denied() { $("fr-loading").hidden = true; $("fr-denied").hidden = false; }

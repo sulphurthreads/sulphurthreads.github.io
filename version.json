@@ -1,0 +1,11 @@
+{
+  "version": "0.120.32",
+  "tag": "v0.120.32",
+  "date": "2026-11-22",
+  "clients": [
+    "Forever",
+    "Retail",
+    "MoP Classic",
+    "Classic Era"
+  ]
+}
