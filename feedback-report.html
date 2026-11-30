@@ -100,7 +100,7 @@
       d.recent.forEach(function (x) {
         var c = document.createElement("article"), h = document.createElement("div");
         c.className = "fr-comment"; h.className = "fr-meta";
-        h.textContent = x.rate + "/5 · " + (x.client || "client unknown") + (x.fav && x.fav !== "none" ? " · fav " + modName(x.fav) : "") + " · " + x.received_at.slice(0, 10) + " · " + x.source;
+        h.textContent = x.rate + "/5 · " + (x.client || "client unknown") + (x.fav && x.fav !== "none" ? " · fav " + x.fav.split(",").map(modName).join(", ") : "") + " · " + x.received_at.slice(0, 10) + " · " + x.source;
         c.appendChild(h);
         [["Add", x.add_text], ["Change", x.chg_text]].forEach(function (p) {
           if (!p[1]) return;

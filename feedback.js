@@ -60,7 +60,7 @@
     var kv = r.kv, dl = $("fb-preview-list");
     dl.textContent = "";
     row(dl, "Rating", r.rate + " / 5");
-    row(dl, "Favourite module", kv.fav && kv.fav !== "none" ? (MODS[kv.fav] || kv.fav) : "None picked");
+    row(dl, "Favourite module", kv.fav && kv.fav !== "none" ? kv.fav.split(",").map(function (m) { return MODS[m] || m; }).join(", ") : "None picked");
     row(dl, "Modules switched on", kv.m ? labels(kv.m, MODS) : "None");
     row(dl, "What you do", kv["do"] ? labels(kv["do"], ACTS) : null);
     row(dl, "Add", clip(kv.add));
