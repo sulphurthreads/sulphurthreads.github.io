@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The whole suite — SulphurUI</title>
+<meta name="description" content="SulphurUI is one suite instead of fifty separate addons: one settings window, one look, one profile string, tiny CPU cost, every module off until you turn it on. Every module, what it does and where it runs.">
+<meta name="theme-color" content="#111110">
+<link rel="icon" type="image/png" href="favicon-sui.png">
+<link rel="stylesheet" href="styles.css?v=28">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <div class="inner">
+    <a class="brand" href="index.html"><img src="sui-mark-96.png" alt="" class="brand-mark" width="32" height="32">Sulphur<em>UI</em></a>
+    <div class="links">
+      <a href="sulphurui.html" class="active">The suite</a>
+      <a href="index.html#screenshots">Screenshots</a>
+      <a href="gra.html">Raid Assistant</a>
+      <a href="index.html#install">Get started</a>
+      <a href="index.html#updates">Updates</a>
+      <a href="feedback.html">Give feedback</a>
+      <a href="report.html">Report a bug</a>
+      <a class="btn btn-outline btn-sm" href="https://buymeacoffee.com/sulphurworks" target="_blank" rel="noopener">&#9749; Support</a>
+      <a class="btn btn-primary btn-sm" href="index.html#install">Get SulphurUI</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="page-head">
+    <div class="eyebrow">The whole suite</div>
+    <h1>One suite. <em>36 modules.</em></h1>
+    <p class="dek">SulphurUI replaces a pile of fifty-odd separate addons that may overlap, fight over the same frames or quietly conflict. Everything below lives in one addon with one set of rules.</p>
+    <div class="chip-row" style="justify-content:center;margin-top:16px">
+      <a class="chip" href="#bars">Bars &amp; HUD</a>
+      <a class="chip" href="#aids">Combat aids</a>
+      <a class="chip" href="#windows">Windows</a>
+      <a class="chip" href="#raid">Raid tools</a>
+      <a class="chip" href="#frames">Unit frames</a>
+      <a class="chip" href="#world">World &amp; levelling</a>
+      <a class="chip" href="#utils">Utilities</a>
+      <a class="chip" href="#gra">Sulphur GRA</a>
+    </div>
+  </header>
+
+  <section class="block" id="why">
+    <div class="section-head">
+      <div class="eyebrow">Why one suite</div>
+      <h2>Fewer addons, fewer surprises.</h2>
+    </div>
+    <div class="pitch">
+      <div class="card"><span class="card-n">01</span><h3>One settings window</h3><p>Every module's options live in one searchable window (<code>/sui</code>). Type what you want to change and the control is right there in the result.</p></div>
+      <div class="card"><span class="card-n">02</span><h3>One look</h3><p>Fonts, outlines, bar textures and the colour theme are shared, so a bag window, a unit frame and a cast bar actually match.</p></div>
+      <div class="card"><span class="card-n">03</span><h3>One profile string</h3><p>Export your whole setup, or just the modules you pick, as one string. Paste it on another character or send it to a friend.</p></div>
+      <div class="card"><span class="card-n">04</span><h3>Tiny CPU cost</h3><p>A module registers no events and builds no frames until you turn it on. Once on, it is event-driven, not polling. New options default to off.</p></div>
+      <div class="card"><span class="card-n">05</span><h3>Off until you say so</h3><p>Modules start switched off, so installing the suite changes nothing until you choose. A few small ones that only count or read things are on by default. The first-run wizard walks you through the rest.</p></div>
+      <div class="card"><span class="card-n">06</span><h3>One layout grid</h3><p>Every window and bar snaps to the same grid. <code>/sgrid</code> opens the studio: drag, type exact X and Y, snap to edges, dock one window onto another.</p></div>
+    </div>
+    <div class="dl-pair" style="max-width:560px;margin:var(--s-6) auto 0">
+      <a class="btn btn-primary" href="https://addons.wago.io/addons/sulphurui" target="_blank" rel="noopener">Download on Wago</a>
+      <a class="btn btn-primary" href="https://www.curseforge.com/wow/addons/sulphurui" target="_blank" rel="noopener">Download on CurseForge</a>
+    </div>
+  </section>
+
+  <section class="block" id="bars">
+    <div class="section-head">
+      <div class="eyebrow">Bars &amp; HUD</div>
+      <h2>Bars &amp; HUD</h2>
+      <p class="sub">The things you look at in a fight: bars, frames of reference, cooldown rows. Place all of them with the layout studio (/sgrid).</p>
+    </div>
+    <div class="mod-grid">
+        <article class="card mod" id="sulphur-hud-builder">
+          <h3>Sulphur HUD Builder</h3>
+          <p>One HUD you build a row at a time, per class and spec: health, power, class resource pips, cast bar, aura timer bar, five-second rule, swing timer, cooldown icons, auras, missing buffs, a consumables bar and spacers. A row stores only what makes it different from the rows around it.</p>
+          <p class="mod-ex"><b>For example</b> Change the width once and every row follows. A profile built on a retail main still loads on a Classic alt: rows that client cannot draw are parked, not deleted.</p>
+          <div class="card-foot"><code>/shb</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients. The Blizzard cooldowns dock needs Blizzard's Cooldown Manager (Retail, WoW Forever).</p>
+        </article>
+        <article class="card mod" id="sulphur-resource-bars">
+          <h3>Sulphur Resource Bars</h3>
+          <p>A player-centred stack: class resource pips, health, power and your cast bar, with secret-safe text and engine-smoothed bars.</p>
+          <p class="mod-ex"><b>For example</b> Run /sres preview to see and place the stack before you are in a fight.</p>
+          <div class="card-foot"><code>/sres</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-xp">
+          <h3>Sulphur XP</h3>
+          <p>One experience bar with three overlays from the current-XP edge (completed quest XP, incomplete quest XP, rested) and seven optional texts.</p>
+          <p class="mod-ex"><b>For example</b> See at a glance how much XP your finished quests will give you when you hand them in.</p>
+          <div class="card-foot"><code>/sxp</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-hud">
+          <h3>Sulphur HUD</h3>
+          <p>Decorative framing: bars, wedges and trapezoids you place along the bottom of the screen, plus a clean top bar. It draws nothing that means anything, so it never eats a click.</p>
+          <p class="mod-ex"><b>For example</b> Frame the bottom of your screen with a sloped panel, then put another module's numbers on top of it.</p>
+          <div class="card-foot"><code>/shud</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-action-bars">
+          <h3>Sulphur Action Bars</h3>
+          <p>Eight action bars on Blizzard's own buttons, so cooldowns, charges and range stay exact. Secure paging, a keybind mode, and layout profiles that save slots by spell.</p>
+          <p class="mod-ex"><b>For example</b> Set up one bar, then use Copy to all bars, with an Undo if you change your mind. Paladins can highlight the blessings their target is missing.</p>
+          <div class="card-foot"><code>/sbars</code><code>/skb</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-cooldown-manager">
+          <h3>Sulphur Cooldown Manager</h3>
+          <p>Blizzard's own Essential, Utility and Buff Icon cooldown viewers moved into three placeable Sulphur containers, plus drawn buff bars mirroring a fourth.</p>
+          <p class="mod-ex"><b>For example</b> Drag your Essential row to where your eyes already are. Blizzard keeps all the cooldown state; Sulphur only moves and restyles it.</p>
+          <div class="card-foot"><code>/scdm</code></div>
+          <p class="mod-clients"><b>Runs on</b> Where the client has Blizzard's Cooldown Manager (Retail, WoW Forever).</p>
+        </article>
+        <article class="card mod" id="sulphur-skyriding">
+          <h3>Sulphur Skyriding</h3>
+          <p>A small placeable HUD for gliding: Vigor pips and a speed bar stacked in the middle, with Whirling Surge and Second Wind icons flanking them.</p>
+          <p class="mod-ex"><b>For example</b> It shows only while you can glide, and hides itself in party and raid instances and Mythic+.</p>
+          <div class="card-foot"><code>/ssky</code></div>
+          <p class="mod-clients"><b>Runs on</b> Retail only.</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="block" id="aids">
+    <div class="section-head">
+      <div class="eyebrow">Combat aids</div>
+      <h2>Combat aids</h2>
+      <p class="sub">Small helpers that tell you what you are missing, without becoming a second UI.</p>
+    </div>
+    <div class="mod-grid">
+        <article class="card mod" id="sulphur-combat-aids">
+          <h3>Sulphur Combat Aids</h3>
+          <p>Two independent switches: a battle-res charge tracker and a movement-cooldown alert with an optional off-cooldown flash.</p>
+          <p class="mod-ex"><b>For example</b> See the raid's shared Rebirth pool as n/max with a swipe toward the next charge.</p>
+          <div class="card-foot"><code>/saids</code></div>
+          <p class="mod-clients"><b>Runs on</b> Movement alert: all four clients. Battle-res tracker: Retail and WoW Forever.</p>
+        </article>
+        <article class="card mod" id="sulphur-quickflick">
+          <h3>Sulphur QuickFlick</h3>
+          <p>Hold-release action wheels. Hold a key and a ring of up to eight spell, item or macro entries opens at the cursor; aim and release to fire.</p>
+          <p class="mod-ex"><b>For example</b> Release in the dead zone, or press Escape while holding, and nothing fires.</p>
+          <div class="card-foot"><code>/sqf</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-reminders">
+          <h3>Sulphur Reminders</h3>
+          <p>A personal missing-buff icon row: class raid buff, class upkeep (rogue poisons, shaman shields, priest Inner Fire / Inner Will on Mists), weapon imbue and Healthstone.</p>
+          <p class="mod-ex"><b>For example</b> The Healthstone icon appears while a warlock is in your group and you have none.</p>
+          <div class="card-foot"><code>/srem</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="block" id="windows">
+    <div class="section-head">
+      <div class="eyebrow">Windows</div>
+      <h2>Windows</h2>
+      <p class="sub">Replacement windows and chrome. Bank, Mail, Merchant and Bags can also snap into a centred pair while you are at a bank, mailbox or vendor (Task pairing, off by default).</p>
+    </div>
+    <div class="mod-grid">
+        <article class="card mod" id="sulphur-bags">
+          <h3>Sulphur Bags</h3>
+          <p>A replacement bag window. It takes over the bag key the moment it is switched on, and gives it back on request.</p>
+          <p class="mod-ex"><b>For example</b> Press your bag key and get the Sulphur window; /sbags key hands the key back to Blizzard.</p>
+          <div class="card-foot"><code>/sbags</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-bank">
+          <h3>Sulphur Bank</h3>
+          <p>A replacement bank window, which also owns the suite's shared-storage window: a Guild Bank | Member Banks picker.</p>
+          <p class="mod-ex"><b>For example</b> Look up what the guild bank holds from one window; the guild half is absent, never greyed, on clients with no guild bank.</p>
+          <div class="card-foot"><code>/sbank</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-mail">
+          <h3>Sulphur Mail</h3>
+          <p>A replacement mail window. It stays invisible until you open it yourself.</p>
+          <p class="mod-ex"><b>For example</b> Type /smail to open it; the Blizzard mailbox is untouched until you do.</p>
+          <div class="card-foot"><code>/smail</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-merchant">
+          <h3>Sulphur Merchant</h3>
+          <p>A vendor window: ten items a page, a Buyback tab, sell-junk and repair buttons. Extended-cost and expensive buys ask first.</p>
+          <p class="mod-ex"><b>For example</b> Left-click buys one, shift-click asks how many, and repair uses guild funds first where allowed.</p>
+          <div class="card-foot"><code>/smerchant</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-skins">
+          <h3>Sulphur Skins</h3>
+          <p>Blizzard windows restyled in the Sulphur design language: 57 skin packs, each an independent switch.</p>
+          <p class="mod-ex"><b>For example</b> Turn on just the windows you want skinned, one at a time, under Settings &gt; Blizzard Windows.</p>
+          <div class="card-foot"><span class="chip">Settings › Blizzard Windows</span></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-minimap">
+          <h3>Sulphur Minimap</h3>
+          <p>A square minimap in the Sulphur shell, with a stack of zone, spec and both professions (with skill bars) under it, a button row, and a bag for other addons' minimap buttons.</p>
+          <p class="mod-ex"><b>For example</b> Click a profession in the stack to open the Blizzard window that owns it.</p>
+          <div class="card-foot"><code>/smap</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-chat">
+          <h3>Sulphur Chat</h3>
+          <p>Two chat docks on Blizzard's own chat frames: conversation bottom-left, the system firehose bottom-right.</p>
+          <p class="mod-ex"><b>For example</b> Whispers get tabs on the left; loot and system lines land on the right. Pick the split once in the setup wizard.</p>
+          <div class="card-foot"><code>/schat</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="block" id="raid">
+    <div class="section-head">
+      <div class="eyebrow">Raid tools</div>
+      <h2>Raid tools</h2>
+      <p class="sub">For the person leading, and for everyone watching the numbers.</p>
+    </div>
+    <div class="mod-grid">
+        <article class="card mod" id="sulphur-raid-tools">
+          <h3>Sulphur Raid Tools</h3>
+          <p>A raid-leader button bar: eight raid-target markers plus clear, Start ready check, Role check, Pull timer and Convert raid/party.</p>
+          <p class="mod-ex"><b>For example</b> Left-click a marker to set it on your target, right-click for the flare with the same symbol.</p>
+          <div class="card-foot"><code>/srt</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-meters">
+          <h3>Sulphur Meters</h3>
+          <p>Up to four thin meter windows. Left-click a bar for its spell breakdown; drag one onto another to dock them into a train.</p>
+          <p class="mod-ex"><b>For example</b> Run /smeter test for a fake pull. Retail reads Blizzard's damage meter; MoP Classic parses the combat log.</p>
+          <div class="card-foot"><code>/smeter</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-mythic-timer">
+          <h3>Sulphur Mythic Timer</h3>
+          <p>A Mythic+ run display: dungeon, level and affixes, the clock (recoloured when a +3 and then a +2 chest is lost), enemy forces, deaths with their time penalty, and boss splits.</p>
+          <p class="mod-ex"><b>For example</b> Run /smplus preview to place it with invented values before a key.</p>
+          <div class="card-foot"><code>/smplus</code></div>
+          <p class="mod-clients"><b>Runs on</b> Retail only.</p>
+        </article>
+        <article class="card mod" id="sulphur-pally">
+          <h3>Sulphur Pally</h3>
+          <p>Paladin blessing and aura assignments that talk to the other blessing addon's protocol, so mixed groups still agree.</p>
+          <p class="mod-ex"><b>For example</b> Assign blessings for the raid from one window.</p>
+          <div class="card-foot"><code>/spally</code></div>
+          <p class="mod-clients"><b>Runs on</b> Classic clients.</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="block" id="frames">
+    <div class="section-head">
+      <div class="eyebrow">Unit frames</div>
+      <h2>Unit frames</h2>
+      <p class="sub">Your frames, the raid's frames, the plates over enemies' heads, and your own buffs.</p>
+    </div>
+    <div class="mod-grid">
+        <article class="card mod" id="sulphur-unit-frames">
+          <h3>Sulphur Unit Frames</h3>
+          <p>Player, target, target of target, focus and pet on secure buttons, with 2D or 3D portraits and a live preview in settings.</p>
+          <p class="mod-ex"><b>For example</b> Change the health colour source (class, theme, reaction or custom) and watch the preview repaint.</p>
+          <div class="card-foot"><code>/suf</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-raid-frames">
+          <h3>Sulphur Raid Frames</h3>
+          <p>Raid frames with cast bars and a fake-roster preview.</p>
+          <p class="mod-ex"><b>For example</b> Size, sort and place them with the fake roster before raid night instead of during it.</p>
+          <div class="card-foot"><code>/srf</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-nameplates">
+          <h3>Sulphur Nameplates</h3>
+          <p>Sulphur's own plates on Blizzard's nameplate frames: health, cast bar, your debuffs with countdown and pandemic cues, and an optional taunt and crowd-control row.</p>
+          <p class="mod-ex"><b>For example</b> Your DoT's timer turns red at the recast point, on a plate that keeps drawing in combat on Retail.</p>
+          <div class="card-foot"><code>/snp</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-auras">
+          <h3>Sulphur Auras</h3>
+          <p>Your own buffs and debuffs in two independently placeable grids. One header over the buffs is also the fold: click it away, click it back.</p>
+          <p class="mod-ex"><b>For example</b> Run /saura preview to fill both grids with placeholders so you can place them with /sgrid.</p>
+          <div class="card-foot"><code>/saura</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="block" id="world">
+    <div class="section-head">
+      <div class="eyebrow">World &amp; levelling</div>
+      <h2>World &amp; levelling</h2>
+      <p class="sub">Classic-content helpers for the long road to max level.</p>
+    </div>
+    <div class="mod-grid">
+        <article class="card mod" id="sulphur-dungeons">
+          <h3>Sulphur Dungeons</h3>
+          <p>A Classic five-man dungeon guide: dungeon list, bosses and loot with drop percentages, quests with objective and turn-in text, and a Rewards view (reputation, collections, PvP).</p>
+          <p class="mod-ex"><b>For example</b> Open a dungeon and see every boss, what drops and how often.</p>
+          <div class="card-foot"><code>/sdungeon</code></div>
+          <p class="mod-clients"><b>Runs on</b> WoW Forever, Classic Era.</p>
+        </article>
+        <article class="card mod" id="sulphur-training">
+          <h3>Sulphur Training</h3>
+          <p>Every class's trainable spells and profession recipes: level learned, cost, and Known / Train now for your own class. It points you to the nearest trainer with a waypoint.</p>
+          <p class="mod-ex"><b>For example</b> Check what your next level of training costs before you reach the trainer.</p>
+          <div class="card-foot"><code>/straining</code></div>
+          <p class="mod-clients"><b>Runs on</b> WoW Forever, Classic Era.</p>
+        </article>
+        <article class="card mod" id="sulphur-map-icons">
+          <h3>Sulphur Map Icons</h3>
+          <p>World-map pins: flight points, dungeon and raid entrances, and travel (boats, zeppelins, tram, portals, zone exits) under one map button, with rares and treasure chests under a second.</p>
+          <p class="mod-ex"><b>For example</b> Find the nearest boat or zeppelin from the world map.</p>
+          <div class="card-foot"><code>/smapicons</code></div>
+          <p class="mod-clients"><b>Runs on</b> WoW Forever.</p>
+        </article>
+        <article class="card mod" id="sulphur-attune">
+          <h3>Sulphur Attune</h3>
+          <p>An attunement, key and dungeon quest-chain tracker.</p>
+          <p class="mod-ex"><b>For example</b> See which step of an attunement chain is next.</p>
+          <div class="card-foot"><code>/sattune</code></div>
+          <p class="mod-clients"><b>Runs on</b> Classic clients.</p>
+        </article>
+        <article class="card mod" id="sulphur-library">
+          <h3>Sulphur Library</h3>
+          <p>Saves every book, letter and opened mail as readable text you can re-read in a Sulphur window.</p>
+          <p class="mod-ex"><b>For example</b> Re-read a quest letter you closed an hour ago.</p>
+          <div class="card-foot"><code>/slibrary</code><code>/sbooks</code></div>
+          <p class="mod-clients"><b>Runs on</b> Classic clients.</p>
+        </article>
+        <article class="card mod" id="sulphur-instance-tracker">
+          <h3>Sulphur Instance Tracker</h3>
+          <p>Counts new-instance entries against the hourly and daily caps (5 and 30, settable), logs each run, and averages gold and XP per hour per instance. Tracks resets and saved lockouts for every character.</p>
+          <p class="mod-ex"><b>For example</b> See how many instance entries you have left this hour, and which dungeon pays best per hour.</p>
+          <div class="card-foot"><code>/sinst</code></div>
+          <p class="mod-clients"><b>Runs on</b> WoW Forever only.</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="block" id="utils">
+    <div class="section-head">
+      <div class="eyebrow">Utilities</div>
+      <h2>Utilities</h2>
+      <p class="sub">Odds and ends that do one small thing well.</p>
+    </div>
+    <div class="mod-grid">
+        <article class="card mod" id="sulphur-qol">
+          <h3>Sulphur QoL</h3>
+          <p>A page of quality-of-life switches: quick loot, the DELETE word filled in, auto repair, sell junk, talking head, quest accept and turn-in, durability warning, reset announce, auto combat log and more. Plus an item upgrade calculator on Retail.</p>
+          <p class="mod-ex"><b>For example</b> Flip on sell junk and auto repair and stop thinking about vendors.</p>
+          <div class="card-foot"><code>/sqol</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-info-bar">
+          <h3>Sulphur Info Bar</h3>
+          <p>One Titan-style strip on the top or bottom edge with blocks you choose: gold, durability, free bag slots, zone, FPS and latency, clock, friends and guild.</p>
+          <p class="mod-ex"><b>For example</b> Show gold, FPS and the clock only; every block is off until you add it.</p>
+          <div class="card-foot"><code>/sinfo</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="sulphur-stats">
+          <h3>Sulphur Stats</h3>
+          <p>Lifetime and per-character fun stats, with a Character | Account switch and one card per category.</p>
+          <p class="mod-ex"><b>For example</b> Open it from the Home page's hero band to see your totals.</p>
+          <div class="card-foot"><code>/sstats</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+        <article class="card mod" id="reference-wheel">
+          <h3>Reference Wheel</h3>
+          <p>Hold a key (CTRL-S by default) and a disc of up to ten Sulphur windows opens at the cursor; aim and release to open one.</p>
+          <p class="mod-ex"><b>For example</b> Hold, aim at Layout, release. No menu to dig through.</p>
+          <div class="card-foot"><code>/swheel</code></div>
+          <p class="mod-clients"><b>Runs on</b> All four clients</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="block" id="gra">
+    <div class="section-head">
+      <div class="eyebrow">Sulphur GRA</div>
+      <h2>Sulphur GRA</h2>
+      <p class="sub">The Guild Raid Assistant: the first module, the MoP Classic product, and the largest in the suite.</p>
+    </div>
+    <div class="mod-grid">
+        <article class="card mod" id="sulphur-gra">
+          <h3>Sulphur GRA</h3>
+          <p>Anchors, Hero Plan lust calls, Pre-Raid and Ready Check, BiS lists imported from a Wowhead gear planner link with a roll prompt when one drops, the guild-bank scan and guild-channel bank share, a loot popup, DBM support and version sync.</p>
+          <p class="mod-ex"><b>For example</b> Paste a Wowhead gear planner link on the BiS page, and a popup tells you to roll when one of your items drops.</p>
+          <div class="card-foot"><code>/sgra</code><code>/sbis</code></div>
+          <p class="mod-clients"><b>Runs on</b> MoP Classic is its home; it loads on every client.</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="block" id="feedback">
+    <div class="section-head">
+      <div class="eyebrow">Your say</div>
+      <h2>Tell us which ones you use.</h2>
+      <p class="sub">The feedback page takes a code straight from the game, or a few quick questions. It decides what gets built next.</p>
+    </div>
+    <div class="chip-row" style="justify-content:center"><a class="btn btn-primary" href="feedback.html">Give feedback</a><a class="btn btn-ghost" href="report.html">Report a bug or suggest</a></div>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <img src="sui-mark-96.png" alt="" width="40" height="40">
+        <div><b>Sulphur Addons</b><p>SulphurUI, built by Sulphur_Dev.</p></div>
+      </div>
+      <div class="foot-col"><h4>Get it</h4><a href="https://addons.wago.io/addons/sulphurui" target="_blank" rel="noopener">Wago</a><a href="https://www.curseforge.com/wow/addons/sulphurui" target="_blank" rel="noopener">CurseForge</a><a href="index.html#install">Install guide</a></div>
+      <div class="foot-col"><h4>Explore</h4><a href="sulphurui.html">The whole suite</a><a href="index.html#screenshots">Screenshots</a><a href="gra.html">GRA commands</a><a href="index.html#updates">Updates</a></div>
+      <div class="foot-col"><h4>Community</h4><a href="feedback.html">Give feedback</a><a href="report.html">Report a bug / suggest</a><a href="https://github.com/sulphurthreads/sulphur-addons" target="_blank" rel="noopener">GitHub</a><a href="https://buymeacoffee.com/sulphurworks" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></div>
+    </div>
+    <p class="foot-note">Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc.</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

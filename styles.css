@@ -458,3 +458,70 @@ table.cmd-table td:not(:first-child) code { white-space: normal; overflow-wrap: 
 .test-notice .btn { margin-top: 4px; }
 .test-notice-tag { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #0b0b0a; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
 @media (max-width: 640px) { .test-notice { flex-direction: column; padding: 16px; } }
+
+/* ---- feedback page (feedback.html) -------------------------------------- */
+.fb-card { max-width: 820px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-7) var(--s-6); display: grid; gap: var(--s-5); }
+.fb-modes { justify-self: center; flex-wrap: wrap; justify-content: center; }
+.fb-steps p { color: var(--ink-soft); font-size: var(--fs-md); line-height: 1.6; margin-bottom: var(--s-2); }
+.fb-steps b { color: var(--accent); }
+.fb-codebox { min-height: 150px !important; white-space: pre-wrap !important; overflow-wrap: anywhere; word-break: break-all; }
+.fb-preview { background: var(--surface-soft); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-5); display: grid; gap: var(--s-3); }
+.fb-preview h3 { font-size: var(--fs-lg); }
+.fb-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s-2) var(--s-4); margin: 0; font-size: var(--fs-sm); }
+.fb-dl dt { color: var(--ink-faint); }
+.fb-dl dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.fb-q { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-2); min-width: 0; }
+.fb-q legend { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-soft); padding: 0; margin-bottom: var(--s-2); }
+.fb-rating { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-2); }
+.fb-rating button { display: grid; gap: 2px; justify-items: center; padding: var(--s-3) var(--s-1); background: var(--surface-soft); border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink-soft); cursor: pointer; font: inherit; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+.fb-rating button b { font-size: var(--fs-xl); color: var(--ink); }
+.fb-rating button span { font-size: var(--fs-xs); }
+.fb-rating button:hover { border-color: var(--accent); }
+.fb-rating button[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.fb-rating button[aria-checked="true"] b { color: var(--bg); }
+.fb-tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.fb-tag { position: relative; cursor: pointer; }
+.fb-tag input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.fb-tag span { display: inline-block; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-soft); color: var(--ink-soft); font-size: var(--fs-sm); font-weight: 600; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+.fb-tag:hover span { border-color: var(--accent); }
+.fb-tag input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.fb-tag input:focus-visible + span { box-shadow: 0 0 0 3px var(--accent-wash); }
+.fb-after { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3); }
+.fb-fallback { margin-top: var(--s-3); color: var(--ink-soft); }
+.fb-fallback p { margin-bottom: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .fb-card { padding: var(--s-5) var(--s-4); } .fb-dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .fb-dl dd { margin-bottom: var(--s-2); } .fb-rating button span { display: none; } }
+
+/* ---- feedback report (feedback-report.html) ----------------------------- */
+.fr-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); margin-bottom: var(--s-5); }
+.fr-stats .ad-stat .n { font-size: 22px; overflow-wrap: anywhere; }
+.fr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); margin-bottom: var(--s-6); }
+.fr-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4) var(--s-5); min-width: 0; }
+.fr-card h3 { font-size: var(--fs-md); margin-bottom: var(--s-3); }
+.fr-bar { display: grid; grid-template-columns: minmax(80px, 38%) minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; font-size: var(--fs-sm); padding: 3px 0; }
+.fr-lab { color: var(--ink-soft); overflow-wrap: anywhere; }
+.fr-track { height: 8px; background: var(--bar-track); border-radius: 8px; overflow: hidden; }
+.fr-track i { display: block; height: 100%; background: var(--accent); border-radius: 8px; }
+.fr-bar b { font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
+.fr-empty, .fr-note { color: var(--ink-faint); font-size: var(--fs-sm); }
+.fr-h { margin-bottom: var(--s-3); }
+.fr-recent { display: grid; gap: var(--s-3); }
+.fr-comment { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); }
+.fr-comment p { margin: var(--s-2) 0 0; font-size: var(--fs-sm); color: var(--ink); overflow-wrap: anywhere; }
+.fr-meta { font-size: var(--fs-xs); color: var(--ink-faint); }
+.fr-denied { max-width: 440px; margin: var(--s-8) auto; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-6); }
+.fr-denied img { margin: 0 auto var(--s-3); }
+.fr-denied p { color: var(--ink-soft); }
+@media (max-width: 760px) { .fr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fr-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- suite overview (sulphurui.html) ------------------------------------ */
+.pitch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.mod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.card.mod { min-width: 0; scroll-margin-top: 80px; }
+.card.mod p { flex: 0 1 auto; }
+.card.mod .mod-ex { color: var(--ink); }
+.card.mod .mod-ex b, .card.mod .mod-clients b { color: var(--accent); font: 600 var(--fs-xs) var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; margin-right: var(--s-2); }
+.card.mod .mod-clients { font-size: var(--fs-xs); color: var(--ink-faint); margin-top: auto; }
+.card.mod .card-foot code { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .pitch { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pitch, .mod-grid { grid-template-columns: minmax(0, 1fr); } }

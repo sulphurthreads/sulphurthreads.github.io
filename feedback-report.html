@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Feedback report — SulphurUI</title>
+<link rel="icon" type="image/png" href="favicon-sui.png">
+<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="admin/admin.css?v=1">
+</head>
+<body>
+
+<header class="ad-top">
+  <div class="inner">
+    <a class="ad-brand" href="index.html"><img src="sui-mark-96.png" alt="">Sulphur<em>UI</em></a>
+    <span class="ad-crumb">Feedback report</span>
+    <span class="spacer"></span>
+    <a class="ad-btn" id="fr-csv" href="#" hidden>Export CSV</a>
+  </div>
+</header>
+
+<main class="ad-main">
+
+  <section class="fr-denied" id="fr-denied" hidden>
+    <img src="sui-logo.png" alt="SulphurUI" width="64" height="64">
+    <h1>Admin key needed</h1>
+    <p>Open this page as <code>feedback-report.html?key=YOUR_KEY</code>. The server answers 403 without the right key.</p>
+  </section>
+
+  <div id="fr-panel" hidden>
+    <div class="ad-head">
+      <h2>Feedback</h2>
+      <p>Everything sent from the feedback page and the in-game codes.</p>
+    </div>
+
+    <div class="fr-stats">
+      <div class="ad-stat accent"><div class="n" id="fr-total">–</div><div class="l">Responses</div></div>
+      <div class="ad-stat"><div class="n" id="fr-avg">–</div><div class="l">Average rating</div></div>
+      <div class="ad-stat"><div class="n" id="fr-top-fav">–</div><div class="l">Top favourite</div></div>
+      <div class="ad-stat"><div class="n" id="fr-top-client">–</div><div class="l">Top client</div></div>
+    </div>
+
+    <div class="fr-grid">
+      <section class="fr-card"><h3>Ratings</h3><div class="fr-bars" id="fr-ratings"></div></section>
+      <section class="fr-card"><h3>Favourite module</h3><div class="fr-bars" id="fr-favs"></div></section>
+      <section class="fr-card"><h3>Modules switched on</h3><div class="fr-bars" id="fr-mods"></div></section>
+      <section class="fr-card"><h3>Client split</h3><div class="fr-bars" id="fr-clients"></div></section>
+      <section class="fr-card"><h3>What people do</h3><div class="fr-bars" id="fr-acts"></div></section>
+    </div>
+
+    <h3 class="fr-h">Recent comments</h3>
+    <div class="fr-recent" id="fr-recent"></div>
+  </div>
+
+  <p class="fr-note" id="fr-loading">Loading...</p>
+</main>
+
+<script src="modules.js?v=1"></script>
+<script>
+(function () {
+  var MODS = window.SUI_MODULES || {}, ACTS = window.SUI_ACTIVITIES || {};
+  var ON_PAGES = /pages\.dev$/.test(location.hostname) || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var API = (ON_PAGES ? "" : "https://sulphur-addons.pages.dev") + "/api/feedback-report";
+  var key = new URLSearchParams(location.search).get("key") || "";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function denied() { $("fr-loading").hidden = true; $("fr-denied").hidden = false; }
+  if (!key) return denied();
+
+  function bars(el, items, nameOf) {
+    el.textContent = "";
+    if (!items.length) { var p = document.createElement("p"); p.className = "fr-empty"; p.textContent = "Nothing yet."; el.appendChild(p); return; }
+    var max = Math.max.apply(null, items.map(function (i) { return i.n; })) || 1;
+    items.forEach(function (i) {
+      var r = document.createElement("div"), l = document.createElement("span"), t = document.createElement("span"), b = document.createElement("i"), n = document.createElement("b");
+      r.className = "fr-bar"; l.className = "fr-lab"; l.textContent = nameOf(i.k); n.textContent = i.n;
+      t.className = "fr-track"; b.style.width = Math.max(2, i.n / max * 100) + "%"; t.appendChild(b);
+      r.appendChild(l); r.appendChild(t); r.appendChild(n); el.appendChild(r);
+    });
+  }
+  var modName = function (k) { return MODS[k] || k; };
+
+  fetch(API + "?key=" + encodeURIComponent(key), { cache: "no-store" })
+    .then(function (r) { if (r.status === 403) throw new Error("denied"); if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function (d) {
+      $("fr-loading").hidden = true; $("fr-panel").hidden = false;
+      var csv = $("fr-csv"); csv.href = API + "?format=csv&key=" + encodeURIComponent(key); csv.hidden = false;
+      $("fr-total").textContent = d.total;
+      $("fr-avg").textContent = d.average == null ? "–" : d.average.toFixed(2);
+      $("fr-top-fav").textContent = d.favourites.length ? modName(d.favourites[0].k) : "–";
+      $("fr-top-client").textContent = d.clients.length ? d.clients[0].k : "–";
+      bars($("fr-ratings"), [5, 4, 3, 2, 1].map(function (s) { return { k: s, n: d.ratings[s] || 0 }; }), function (k) { return k + " star" + (k > 1 ? "s" : ""); });
+      bars($("fr-favs"), d.favourites, modName);
+      bars($("fr-mods"), d.modulesEnabled, modName);
+      bars($("fr-clients"), d.clients, function (k) { return k; });
+      bars($("fr-acts"), d.activities, function (k) { return ACTS[k] || k; });
+      var rec = $("fr-recent"); rec.textContent = "";
+      if (!d.recent.length) { var e = document.createElement("p"); e.className = "fr-empty"; e.textContent = "No comments yet."; rec.appendChild(e); }
+      d.recent.forEach(function (x) {
+        var c = document.createElement("article"), h = document.createElement("div");
+        c.className = "fr-comment"; h.className = "fr-meta";
+        h.textContent = x.rate + "/5 · " + (x.client || "client unknown") + (x.fav && x.fav !== "none" ? " · fav " + modName(x.fav) : "") + " · " + x.received_at.slice(0, 10) + " · " + x.source;
+        c.appendChild(h);
+        [["Add", x.add_text], ["Change", x.chg_text]].forEach(function (p) {
+          if (!p[1]) return;
+          var q = document.createElement("p"), s = document.createElement("b");
+          s.textContent = p[0] + ": "; q.appendChild(s); q.appendChild(document.createTextNode(p[1])); c.appendChild(q);
+        });
+        rec.appendChild(c);
+      });
+    })
+    .catch(function (e) {
+      if (e.message === "denied") return denied();
+      $("fr-loading").textContent = "Could not load the report (" + e.message + ").";
+    });
+})();
+</script>
+</body>
+</html>
