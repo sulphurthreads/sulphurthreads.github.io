@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SulphurUI — Sulphur Addons</title>
-<meta name="description" content="SulphurUI: a modular World of Warcraft interface suite for Retail, MoP Classic, Classic Era and WoW Forever. Twenty-eight module addons on one shell, one searchable settings panel and one layout grid.">
+<meta name="description" content="SulphurUI: a modular World of Warcraft interface suite for Retail, MoP Classic, Classic Era and WoW Forever. Thirty-six module addons on one shell, one searchable settings panel and one layout grid.">
 <meta name="theme-color" content="#111110">
 <link rel="icon" type="image/png" href="favicon-sui.png">
 <link rel="stylesheet" href="styles.css?v=29">
@@ -44,7 +44,7 @@
         <a class="btn btn-primary" href="https://www.curseforge.com/wow/addons/sulphurui" target="_blank" rel="noopener"><svg class="btn-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h15.5c2.8 0 4.5 1.4 4.5 3.2-2.4 0-4.6.9-5.8 2.6l-.7 1H9.6C6 13.8 3.4 11.6 2 7z"/><path d="M9.5 15h6l1 3h-8z"/><rect x="6" y="18.2" width="13" height="2.3" rx=".6"/></svg>Download on CurseForge</a>
       </div>
       <div class="hero-meta">
-        <span>Latest release <b data-sui-version data-sui-prefix="v">v0.120.32</b></span>
+        <span>Latest release <b data-sui-version data-sui-prefix="v">v0.120.35</b></span>
         <span>In game: <code>/sui</code></span>
         <a href="#modules">Explore the modules &rarr;</a>
       </div>
@@ -111,7 +111,7 @@
 
   <section class="block" id="modules">
     <div class="section-head">
-      <div class="eyebrow">The suite &middot; <span data-sui-version data-sui-prefix="v">v0.120.32</span></div>
+      <div class="eyebrow">The suite &middot; <span data-sui-version data-sui-prefix="v">v0.120.35</span></div>
       <h2>Thirty-six modules. Turn on only what you use.</h2>
       <p class="sub">Each module is its own addon on the SulphurUI core, so they share one look, one settings panel, one first-run setup and one snap-and-dock layout grid. Every module runs on all four clients unless marked otherwise. Sulphur GRA is live; the rest is built and waiting on its in-game pass.</p>
     </div>
@@ -263,16 +263,41 @@
       </article>
       <article class="card">
         <div class="card-top"><h3>Sulphur Map Icons</h3><span class="badge badge-dev">In dev</span></div>
-        <p>World-map pins for your faction's flight points and for dungeon and raid entrances, with one filter per category and a map button that hides them all.</p>
-        <div class="card-foot"><span class="chip">Settings &rsaquo; Map Icons</span></div>
+        <p>World-map pins for flight points, dungeon and raid entrances, boats, zeppelins and portals, plus rares and treasure chests on a second map button.</p>
+        <div class="card-foot"><code>/smapicons</code><span class="chip">WoW Forever only</span></div>
       </article>
       <article class="card">
         <div class="card-top"><h3>Sulphur Stats</h3><span class="badge badge-dev">In dev</span></div>
         <p>Fun lifetime numbers for each character and across your account, counted quietly and shown in one window when you open it.</p>
         <div class="card-foot"><code>/sstats</code></div>
       </article>
+      <article class="card">
+        <div class="card-top"><h3>Sulphur Gear Finder</h3><span class="badge badge-dev">In dev</span></div>
+        <p>The best quest, vendor and drop upgrades for each slot at your level, with a waypoint to where they come from.</p>
+        <div class="card-foot"><code>/sgear</code><span class="chip">WoW Forever only</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><h3>Sulphur Instance Tracker</h3><span class="badge badge-dev">In dev</span></div>
+        <p>Hourly and daily instance caps, a run log with gold and XP per hour, resets and saved lockouts.</p>
+        <div class="card-foot"><code>/sinst</code><span class="chip">WoW Forever only</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><h3>Sulphur Attune</h3><span class="badge badge-dev">In dev</span></div>
+        <p>Tracks attunements, dungeon keys and dungeon quest chains.</p>
+        <div class="card-foot"><code>/sattune</code></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><h3>Sulphur Library</h3><span class="badge badge-dev">In dev</span></div>
+        <p>Saves every book, letter and opened mail so you can read it again later.</p>
+        <div class="card-foot"><code>/slibrary</code></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><h3>Sulphur Pally</h3><span class="badge badge-dev">In dev</span></div>
+        <p>Paladin blessing and aura assignments that work in mixed groups.</p>
+        <div class="card-foot"><code>/spally</code></div>
+      </article>
     </div>
-    <p class="section-foot">Also in the box: a skinned quest tracker and quest log, themed movable tooltips, and preview pop-outs for Raid Frames, Unit Frames and Nameplates beside the settings window.</p>
+    <p class="section-foot">Also in the box: a skinned quest tracker and quest log, themed movable tooltips, and preview pop-outs for Raid Frames, Unit Frames and Nameplates beside the settings window, and the Reference Wheel (<code>/swheel</code>): hold a key, aim and release to open a Sulphur window.</p>
   </section>
 
   <section class="block band" id="gra">
@@ -298,7 +323,7 @@
     <div class="grid-2 steps" style="max-width:900px;margin:0 auto">
       <div class="card step">
         <h3>Download</h3>
-        <p>Grab the latest release, <span data-sui-version data-sui-prefix="v">v0.120.32</span>, from Wago or CurseForge. Either desktop app installs it and keeps it updated.</p>
+        <p>Grab the latest release, <span data-sui-version data-sui-prefix="v">v0.120.35</span>, from Wago or CurseForge. Either desktop app installs it and keeps it updated.</p>
         <div class="dl-pair">
           <a class="btn btn-primary" href="https://addons.wago.io/addons/sulphurui" target="_blank" rel="noopener">Wago</a>
           <a class="btn btn-primary" href="https://www.curseforge.com/wow/addons/sulphurui" target="_blank" rel="noopener">CurseForge</a>
@@ -322,32 +347,27 @@
   <section class="block" id="updates">
     <div class="section-head">
       <div class="eyebrow">Updates</div>
-      <h2>New in v0.115 &ndash; v0.118</h2>
-      <p class="sub">The full changelog is in game under <code>/sui</code> &rsaquo; Changelog, and on each release page on Wago and CurseForge.</p>
+      <h2>New in v0.120.34 &ndash; v0.120.35</h2>
+      <p class="sub">Released 5 December 2026. The full changelog is in game under <code>/sui</code> &rsaquo; Changelog, and on each release page on Wago and CurseForge.</p>
     </div>
     <div class="updates">
       <div class="card">
-        <h3>Frames &amp; HUD</h3>
+        <h3>A fresh look</h3>
         <ul>
-          <li>Nameplates show an execute zone under your class's execute threshold, and health colours update on every change.</li>
-          <li>Open-preview buttons pop the live Raid Frames, Unit Frames and Nameplates previews out beside <code>/sui</code>.</li>
-          <li>HUD Builder cooldown rows show buff time while it is up, then the cooldown.</li>
-          <li>Mirrored action bar pairs.</li>
-          <li>0.118: unit and raid frame buffs and debuffs now work on WoW Forever, and target-of-target and pet frames can be taller.</li>
-          <li>0.118: one execute setting, with execute spells chosen per client and no execute art on dimmed or distant plates.</li>
-          <li>0.118: HUD Builder buffs hold through combat instead of dimming.</li>
+          <li>A cleaner <code>/sui</code> window with icons in the menu and a card grid for Modules, each with its own on/off switch.</li>
+          <li>Every window now matches, from Bags, Bank, Mail and Merchant to the guides, the setup wizards and the minimap menu.</li>
+          <li>Easier-to-read menu text, a size bigger, with matching switches, sliders, dropdowns and lists.</li>
+          <li>Home now shows the Reference Wheel, with your key and a Customize link.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Shell &amp; windows</h3>
+        <h3>Gear, tooltips &amp; settings</h3>
         <ul>
-          <li>The layout studio has a new disc control panel and real-size handles.</li>
-          <li>A fully skinned quest tracker and quest log, and a movable themed tooltip.</li>
-          <li>One Wizards page, a cleaner Home page and a minimap performance row.</li>
-          <li>Removed buffs now drop off the aura grid, and chat docks hold their place through a level-up.</li>
-          <li>0.118: WoW Forever is recognised as its own Classic Plus client.</li>
-          <li>0.118: a settings page for each module, a Show everything switch on the title line, a Home &ldquo;Your modules&rdquo; panel, Log renamed Changelog, plainer wording and one chat brand.</li>
-          <li>0.118: a lighter layout-studio disc; the hearthstone menu, mail window and skins for windows you do not have are hidden.</li>
+          <li>New Sulphur Gear Finder on WoW Forever (<code>/sgear</code>): upgrades for each slot at your level, with a waypoint to the source.</li>
+          <li>Wish list: pin items in Gear Finder or Dungeons and get told when one drops.</li>
+          <li>Tooltips can show which boss drops an item, disenchant value and which of your characters knows a recipe.</li>
+          <li>Settings has Undo for your last 20 changes, a Changed filter and better search.</li>
+          <li>Fresh data: new boss drops and drop chances, four more vendors in Gear Finder and an updated Uldaman attunement chain.</li>
         </ul>
       </div>
     </div>

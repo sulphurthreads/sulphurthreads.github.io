@@ -9,7 +9,7 @@ window.SUI_MODULES = {
   mythictimer: "Sulphur Mythic Timer", resourcebars: "Sulphur Resource Bars", cooldowns: "Sulphur Cooldown Manager",
   quickflick: "Sulphur QuickFlick", nameplates: "Sulphur Nameplates", raidtools: "Sulphur Raid Tools",
   hudbuilder: "Sulphur HUD Builder", merchant: "Sulphur Merchant", instances: "Sulphur Instance Tracker",
-  stats: "Sulphur Stats", gamemenu: "Game Menu", dungeons: "Sulphur Dungeons", training: "Sulphur Training",
+  stats: "Sulphur Stats", gamemenu: "Game Menu", dungeons: "Sulphur Dungeons", gearfinder: "Sulphur Gear Finder", training: "Sulphur Training",
   library: "Sulphur Library", attune: "Sulphur Attune", pally: "Sulphur Pally", mapicons: "Sulphur Map Icons",
   quickwheel: "Reference Wheel"
 };
