@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give feedback — SulphurUI</title>
+<meta name="theme-color" content="#111110">
+<meta name="description" content="Tell Sulphur_Dev how SulphurUI is working for you: paste the feedback code from the game, or answer a few quick questions.">
+<link rel="icon" type="image/png" href="favicon-sui.png">
+<link rel="stylesheet" href="styles.css?v=29">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <div class="inner">
+    <a class="brand" href="index.html"><img src="sui-mark-96.png" alt="" class="brand-mark" width="32" height="32">Sulphur<em>UI</em></a>
+    <div class="links">
+      <a href="sulphurui.html">The suite</a>
+      <a href="index.html#screenshots">Screenshots</a>
+      <a href="gra.html">Raid Assistant</a>
+      <a href="index.html#install">Get started</a>
+      <a href="index.html#updates">Updates</a>
+      <a href="feedback.html" class="active">Give feedback</a>
+      <a href="report.html">Report a bug</a>
+      <a class="btn btn-outline btn-sm" href="https://buymeacoffee.com/sulphurworks" target="_blank" rel="noopener">&#9749; Support</a>
+      <a class="btn btn-primary btn-sm" href="index.html#install">Get SulphurUI</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="page-head">
+    <div class="eyebrow">Feedback</div>
+    <h1>How is <em>SulphurUI</em> treating you?</h1>
+    <p class="dek">Two minutes, no account. Tell Sulphur_Dev what you use, what you love and what is missing. It decides what gets built next.</p>
+  </header>
+
+  <section class="block">
+    <div class="fb-card">
+
+      <div class="rp-seg fb-modes" role="radiogroup" aria-label="How do you want to send it?">
+        <button type="button" role="radio" data-mode="code" aria-checked="true">I have a code from the game</button>
+        <button type="button" role="radio" data-mode="web" aria-checked="false">No code, ask me here</button>
+      </div>
+
+      <!-- Mode 1: paste the in-game code -->
+      <form class="rp-form" id="fb-code" novalidate>
+        <div class="fb-steps">
+          <p><b>1.</b> In the game, open the feedback page in SulphurUI and press <b>Copy feedback code</b>.</p>
+          <p><b>2.</b> Paste it below. It starts with <code>SUIS1:</code>. You will see exactly what it says before anything is sent.</p>
+        </div>
+        <label class="rp-field"><span class="rp-lab">Your feedback code</span>
+          <textarea name="code" id="fb-code-box" class="rp-log fb-codebox" placeholder="SUIS1:..." spellcheck="false" autocomplete="off" maxlength="4000"></textarea>
+        </label>
+        <p class="rp-msg" id="fb-code-err" hidden></p>
+        <div class="fb-preview" id="fb-preview" hidden>
+          <h3>This is what will be sent</h3>
+          <dl class="fb-dl" id="fb-preview-list"></dl>
+          <p class="rp-hint">Nothing else leaves your game: no character name, no account, no IP address is stored.</p>
+        </div>
+        <div class="rp-hp" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="rp-actions">
+          <button class="btn btn-primary" type="submit" id="fb-code-send" disabled>Send feedback</button>
+          <span class="rp-hint">Your code is read in your browser first, then checked again on our side.</span>
+        </div>
+      </form>
+
+      <!-- Mode 2: plain web questions -->
+      <form class="rp-form" id="fb-web" novalidate hidden>
+        <fieldset class="fb-q">
+          <legend>How would you rate SulphurUI so far?<span class="rp-req">*</span></legend>
+          <div class="fb-rating" role="radiogroup" aria-label="Rating from 1 to 5" id="fb-web-rate">
+            <button type="button" role="radio" aria-checked="false" data-v="1"><b>1</b><span>Rough</span></button>
+            <button type="button" role="radio" aria-checked="false" data-v="2"><b>2</b><span>Meh</span></button>
+            <button type="button" role="radio" aria-checked="false" data-v="3"><b>3</b><span>Okay</span></button>
+            <button type="button" role="radio" aria-checked="false" data-v="4"><b>4</b><span>Good</span></button>
+            <button type="button" role="radio" aria-checked="false" data-v="5"><b>5</b><span>Love it</span></button>
+          </div>
+        </fieldset>
+
+        <label class="rp-field"><span class="rp-lab">Your favourite module <span class="rp-opt">(optional)</span></span>
+          <select name="fav" id="fb-web-fav"><option value="none">No favourite yet</option></select>
+        </label>
+
+        <label class="rp-field"><span class="rp-lab">Which game are you on? <span class="rp-opt">(optional)</span></span>
+          <select name="client" id="fb-web-client">
+            <option value="">Not saying</option>
+            <option>WoW Forever</option><option>Retail</option><option>MoP Classic</option><option>Classic Era</option>
+          </select>
+        </label>
+
+        <fieldset class="fb-q">
+          <legend>What do you mostly do in game? <span class="rp-opt">(pick any)</span></legend>
+          <div class="fb-tags" id="fb-web-do"></div>
+        </fieldset>
+
+        <label class="rp-field"><span class="rp-lab">What should we add? <span class="rp-opt">(optional)</span></span>
+          <textarea name="add" id="fb-web-add" maxlength="300" placeholder="A feature, a module, a missing option..."></textarea>
+          <span class="rp-hint"><span data-count-for="fb-web-add">0</span> / 300</span>
+        </label>
+        <label class="rp-field"><span class="rp-lab">What should we change? <span class="rp-opt">(optional)</span></span>
+          <textarea name="chg" id="fb-web-chg" maxlength="300" placeholder="Something confusing, slow or just not right..."></textarea>
+          <span class="rp-hint"><span data-count-for="fb-web-chg">0</span> / 300</span>
+        </label>
+
+        <p class="rp-msg" id="fb-web-err" hidden></p>
+        <div class="rp-hp" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="rp-actions">
+          <button class="btn btn-primary" type="submit" id="fb-web-send">Send feedback</button>
+        </div>
+      </form>
+
+      <div class="rp-status ok" id="fb-ok" role="status" hidden>
+        <b>Thank you. It arrived.</b>
+        Sulphur_Dev reads every one of these. If you left a suggestion, it is on the list.
+        <div class="fb-after"><a class="btn btn-ghost btn-sm" href="sulphurui.html">Back to the suite</a></div>
+      </div>
+
+      <div class="rp-status bad" id="fb-bad" role="alert" hidden>
+        <b id="fb-bad-title">That did not go through.</b>
+        <span id="fb-bad-text"></span>
+        <div class="fb-fallback" id="fb-fallback" hidden>
+          <p id="fb-fb-text">You can still get it to us: copy your code and post it as a comment on our CurseForge page.</p>
+          <div class="fb-after">
+            <button class="btn btn-ghost btn-sm" type="button" id="fb-copy">Copy my code</button>
+            <a class="btn btn-primary btn-sm" id="fb-cf" href="https://www.curseforge.com/wow/addons/sulphurui" target="_blank" rel="noopener">Open our CurseForge page</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <img src="sui-mark-96.png" alt="" width="40" height="40">
+        <div><b>Sulphur Addons</b><p>SulphurUI, built by Sulphur_Dev.</p></div>
+      </div>
+      <div class="foot-col"><h4>Get it</h4><a href="https://addons.wago.io/addons/sulphurui" target="_blank" rel="noopener">Wago</a><a href="https://www.curseforge.com/wow/addons/sulphurui" target="_blank" rel="noopener">CurseForge</a><a href="index.html#install">Install guide</a></div>
+      <div class="foot-col"><h4>Explore</h4><a href="sulphurui.html">The whole suite</a><a href="index.html#screenshots">Screenshots</a><a href="gra.html">GRA commands</a><a href="index.html#updates">Updates</a></div>
+      <div class="foot-col"><h4>Community</h4><a href="feedback.html">Give feedback</a><a href="report.html">Report a bug / suggest</a><a href="https://github.com/sulphurthreads/sulphur-addons" target="_blank" rel="noopener">GitHub</a><a href="https://buymeacoffee.com/sulphurworks" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></div>
+    </div>
+    <p class="foot-note">Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc.</p>
+  </footer>
+
+</main>
+
+<script src="modules.js?v=3"></script>
+<script src="feedback.js?v=2"></script>
+</body>
+</html>

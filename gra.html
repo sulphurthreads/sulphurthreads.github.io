@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sulphur GRA — Commands &amp; Reference — SulphurUI</title>
+<meta name="description" content="Install SulphurUI and the slash commands for the Sulphur GRA guild raid assistant module.">
+<meta name="theme-color" content="#111110">
+<link rel="icon" type="image/png" href="favicon-sui.png">
+<link rel="stylesheet" href="styles.css?v=29">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <div class="inner">
+    <a class="brand" href="index.html"><img src="sui-mark-96.png" alt="" class="brand-mark" width="32" height="32">Sulphur<em>UI</em></a>
+    <div class="links">
+      <a href="sulphurui.html">The suite</a>
+      <a href="index.html#screenshots">Screenshots</a>
+      <a href="gra.html" class="active">Raid Assistant</a>
+      <a href="index.html#install">Get started</a>
+      <a href="index.html#updates">Updates</a>
+      <a href="feedback.html">Give feedback</a>
+      <a href="report.html">Report a bug</a>
+      <a class="btn btn-outline btn-sm" href="https://buymeacoffee.com/sulphurworks" target="_blank" rel="noopener">&#9749; Support</a>
+      <a class="btn btn-primary btn-sm" href="index.html#install">Get SulphurUI</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="page-head">
+    <div class="eyebrow">Live &middot; MoP Classic &middot; Siege of Orgrimmar</div>
+    <h1>Sulphur <em>GRA</em></h1>
+    <p class="dek">The Guild Raid Assistant is the first and largest SulphurUI module: four shared, draggable anchor frames that other elements attach to (move one, everything on it moves together), a floating Console output box, Hero Plan, pre-raid and ready checks, BiS tracking, guild-bank sync and a full set of slash commands.</p>
+    <div class="hero-meta">
+      <span>Part of <a href="index.html">SulphurUI</a> <b data-sui-version data-sui-prefix="v">v0.120.35</b></span>
+      <a href="https://addons.wago.io/addons/sulphurui" target="_blank" rel="noopener">Wago</a>
+      <a href="https://www.curseforge.com/wow/addons/sulphurui" target="_blank" rel="noopener">CurseForge</a>
+    </div>
+  </header>
+
+  <section class="block narrow" id="install">
+    <div class="section-head">
+      <div class="eyebrow">Install</div>
+      <h2>GRA ships inside SulphurUI.</h2>
+      <p class="sub">Install SulphurUI from Wago or CurseForge (either desktop app keeps it updated), or unzip by hand so <code>SulphurUI</code> and <code>SulphurGRA</code> sit directly inside <code>Interface\AddOns</code>. On MoP Classic the suite is SulphurUI + Sulphur GRA. Full steps on the <a href="index.html#install">home page</a>.</p>
+    </div>
+    <div class="dl-pair" style="max-width:460px;margin:0 auto">
+      <a class="btn btn-primary" href="https://addons.wago.io/addons/sulphurui" target="_blank" rel="noopener">Download on Wago</a>
+      <a class="btn btn-primary" href="https://www.curseforge.com/wow/addons/sulphurui" target="_blank" rel="noopener">Download on CurseForge</a>
+    </div>
+  </section>
+
+  <section class="block" id="commands">
+    <div class="section-head">
+      <div class="eyebrow">Reference</div>
+      <h2>Commands</h2>
+      <p class="sub"><code>/shelp</code> in game lists every command for every module, so you never have to alt-tab mid-raid.</p>
+    </div>
+    <div class="table-wrap narrow">
+      <table class="cmd-table">
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/sui</code></td><td>Opens the main window on its Home tab — the front door to everything the suite does. <code>/sulphurui</code> is the same command spelled out.</td></tr>
+          <tr><td><code>/ssettings</code></td><td>Jumps straight to Settings — the cogwheel at the bottom of the sidebar, where the theme and window size live. <code>/sui settings</code> does the same.</td></tr>
+          <tr><td><code>/sgrid</code></td><td>Opens the layout studio: drag every window to where you want it, type exact X and Y, toggle snapping. <code>/sgrid home</code> snaps them all back to their defaults.</td></tr>
+          <tr><td><code>/sgra</code></td><td>Opens the Guild Raid Assistant page in <code>/sui</code>, which holds Hero Plan and BiS.</td></tr>
+          <tr><td><code>/sgra anchor</code></td><td>Shows all four anchor frames so you can click-and-drag each to wherever you want anchored content placed on screen.</td></tr>
+          <tr><td><code>/sgra hide</code></td><td>Hides the anchor frames again once you are happy with their placement. Positions are saved automatically and persist across sessions.</td></tr>
+          <tr><td><code>/sbis</code></td><td>Opens the Best in Slot page: paste a Wowhead gear planner link to import a list. Each spec keeps its own named lists, one per raid tier if you like.</td></tr>
+          <tr><td><code>/swowhead list</code></td><td>Prints your imported BiS list. <code>/swowhead clear</code> removes it, and <code>/swowhead test &lt;itemId&gt;</code> tries the roll alert.</td></tr>
+          <tr><td><code>/shelp</code></td><td>Opens the Help tab — the full in-game command reference for every part of the suite. <code>/sgra help</code> lands here too.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <img src="sui-mark-96.png" alt="" width="40" height="40">
+        <div><b>Sulphur Addons</b><p>SulphurUI, built by Sulphur_Dev.</p></div>
+      </div>
+      <div class="foot-col"><h4>Get it</h4><a href="https://addons.wago.io/addons/sulphurui" target="_blank" rel="noopener">Wago</a><a href="https://www.curseforge.com/wow/addons/sulphurui" target="_blank" rel="noopener">CurseForge</a><a href="index.html#install">Install guide</a></div>
+      <div class="foot-col"><h4>Explore</h4><a href="sulphurui.html">The whole suite</a><a href="index.html#screenshots">Screenshots</a><a href="gra.html">GRA commands</a><a href="index.html#updates">Updates</a></div>
+      <div class="foot-col"><h4>Community</h4><a href="feedback.html">Give feedback</a><a href="report.html">Report a bug / suggest</a><a href="https://github.com/sulphurthreads/sulphur-addons" target="_blank" rel="noopener">GitHub</a><a href="https://buymeacoffee.com/sulphurworks" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></div>
+    </div>
+    <p class="foot-note">Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc.</p>
+  </footer>
+
+</main>
+
+<script src="version.js?v=1" defer></script>
+</body>
+</html>
