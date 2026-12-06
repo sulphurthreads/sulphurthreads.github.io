@@ -1,0 +1,40 @@
+/* Dungeon maps page (dungeons.html). Data: dungeons/maps.json, built by tools/build-site-dungeon-maps.js. */
+.dg-pick { justify-content: center; margin-bottom: var(--s-5); }
+.dg-pick .chip { cursor: pointer; font: inherit; font-size: 14px; padding: 5px 12px; background: var(--surface); color: var(--ink-soft); }
+.dg-pick .chip[aria-selected="true"] { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-wash); }
+.dg { max-width: 1100px; margin: 0 auto; }
+.dg-head { display: flex; flex-wrap: wrap; gap: var(--s-3); justify-content: space-between; align-items: flex-end; }
+.dg-head h2 { margin: 0; }
+.dg-meta { color: var(--ink-soft); margin: 4px 0 0; }
+.dg-tabs { display: flex; gap: 4px; }
+.dg-tab, .dg-floor {
+  font: inherit; cursor: pointer; padding: 6px 14px; border-radius: 999px;
+  background: var(--surface-soft); color: var(--ink-soft); border: 1px solid var(--line);
+}
+.dg-tab[aria-selected="true"], .dg-floor[aria-selected="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.dg-floors { margin: var(--s-3) 0; }
+.dg-floors:empty { display: none; }
+.dg-stage { position: relative; width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); line-height: 0; }
+.dg-stage img { width: 100%; height: auto; display: block; }
+.dg-pins { position: absolute; inset: 0; }
+.dg-pin {
+  position: absolute; transform: translate(-50%, -50%);
+  width: clamp(20px, 3vw, 30px); height: clamp(20px, 3vw, 30px); border-radius: 50%;
+  background: #111110e6; color: var(--accent-strong); border: 2px solid var(--accent);
+  font: 700 clamp(11px, 1.4vw, 14px)/1 system-ui, sans-serif; cursor: pointer; padding: 0;
+  display: grid; place-items: center; box-shadow: 0 0 0 2px #0008;
+}
+.dg-pin:hover, .dg-pin:focus-visible, .dg-pin.on { background: var(--accent); color: var(--bg); outline: none; }
+.dg-tip {
+  position: absolute; z-index: 2; max-width: min(240px, 70%); line-height: 1.4;
+  background: var(--surface); border: 1px solid var(--accent); border-radius: 6px; padding: 8px 10px;
+  font-size: var(--fs-sm, 14px); color: var(--ink); pointer-events: auto;
+}
+.dg-tip b { display: block; }
+.dg-tip a { color: var(--accent-strong); }
+.dg-credit { color: var(--ink-faint); font-size: 13px; margin: var(--s-2) 0 0; text-align: center; }
+.dg-credit a { color: var(--ink-soft); }
+.dg-list { margin: var(--s-3) 0 0; padding-left: 1.6em; columns: 2 260px; }
+.dg-list li { margin: 4px 0; break-inside: avoid; }
+.dg-list .dg-fl { color: var(--ink-faint); font-size: 13px; }
+.dg-list button { font: inherit; color: var(--accent-strong); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
