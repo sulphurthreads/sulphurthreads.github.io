@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Feedback report — SulphurUI</title>
 <link rel="icon" type="image/png" href="favicon-sui.png">
-<link rel="stylesheet" href="styles.css?v=29">
-<link rel="stylesheet" href="admin/admin.css?v=1">
+<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="admin/admin.css?v=2">
 </head>
 <body>
 
@@ -49,16 +49,19 @@
       <div class="ad-stat"><div class="n" id="fr-top-client">–</div><div class="l">Top client</div></div>
     </div>
 
-    <div class="fr-grid">
-      <section class="fr-card"><h3>Ratings</h3><div class="fr-bars" id="fr-ratings"></div></section>
-      <section class="fr-card"><h3>Favourite module</h3><div class="fr-bars" id="fr-favs"></div></section>
-      <section class="fr-card"><h3>Modules switched on</h3><div class="fr-bars" id="fr-mods"></div></section>
-      <section class="fr-card"><h3>Client split</h3><div class="fr-bars" id="fr-clients"></div></section>
-      <section class="fr-card"><h3>What people do</h3><div class="fr-bars" id="fr-acts"></div></section>
+    <div class="fr-layout">
+      <div class="fr-grid">
+        <section class="fr-card"><h3>Ratings <small id="fr-rate-n"></small></h3><div class="fr-bars" id="fr-ratings"></div></section>
+        <section class="fr-card"><h3>Client split</h3><div class="fr-bars" id="fr-clients"></div></section>
+        <section class="fr-card"><h3>Favourite module</h3><div class="fr-bars" id="fr-favs"></div></section>
+        <section class="fr-card"><h3>What people do</h3><div class="fr-bars" id="fr-acts"></div></section>
+        <section class="fr-card wide"><h3>Modules switched on</h3><div class="fr-bars" id="fr-mods"></div></section>
+      </div>
+      <aside class="fr-side" aria-labelledby="fr-recent-h">
+        <h3 id="fr-recent-h">Recent comments <small id="fr-recent-n"></small></h3>
+        <div class="fr-recent" id="fr-recent"></div>
+      </aside>
     </div>
-
-    <h3 class="fr-h">Recent comments</h3>
-    <div class="fr-recent" id="fr-recent"></div>
   </div>
 
   <p class="fr-note" id="fr-loading">Loading...</p>
@@ -89,14 +92,22 @@
   };
   if (!key) return denied();
 
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+  var ICON_C = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+  function empty(el, icon, title, sub) {
+    var p = document.createElement("div"); p.className = "fr-empty"; p.innerHTML = icon;
+    var t = document.createElement("strong"); t.textContent = title; p.appendChild(t);
+    var s = document.createElement("span"); s.textContent = sub; p.appendChild(s); el.appendChild(p);
+  }
   function bars(el, items, nameOf) {
     el.textContent = "";
-    if (!items.length) { var p = document.createElement("p"); p.className = "fr-empty"; p.textContent = "Nothing yet."; el.appendChild(p); return; }
+    var sum = items.reduce(function (a, i) { return a + i.n; }, 0);
+    if (!items.length || !sum) { empty(el, ICON, "Nothing yet", "Fills in as responses arrive."); return; }
     var max = Math.max.apply(null, items.map(function (i) { return i.n; })) || 1;
     items.forEach(function (i) {
       var r = document.createElement("div"), l = document.createElement("span"), t = document.createElement("span"), b = document.createElement("i"), n = document.createElement("b");
       r.className = "fr-bar"; l.className = "fr-lab"; l.textContent = nameOf(i.k); n.textContent = i.n;
-      t.className = "fr-track"; b.style.width = Math.max(2, i.n / max * 100) + "%"; t.appendChild(b);
+      t.className = "fr-track"; if (!i.n) b.className = "zero"; b.style.width = Math.max(2, i.n / max * 100) + "%"; t.appendChild(b);
       r.appendChild(l); r.appendChild(t); r.appendChild(n); el.appendChild(r);
     });
   }
@@ -124,11 +135,14 @@
       bars($("fr-clients"), d.clients, function (k) { return k; });
       bars($("fr-acts"), d.activities, function (k) { return ACTS[k] || k; });
       var rec = $("fr-recent"); rec.textContent = "";
-      if (!d.recent.length) { var e = document.createElement("p"); e.className = "fr-empty"; e.textContent = "No comments yet."; rec.appendChild(e); }
+      $("fr-recent-n").textContent = d.recent.length ? d.recent.length + " shown" : "";
+      $("fr-rate-n").textContent = d.total ? d.total + " total" : "";
+      if (!d.recent.length) empty(rec, ICON_C, "No comments yet", "Written suggestions from the feedback page and in-game codes land here.");
       d.recent.forEach(function (x) {
         var c = document.createElement("article"), h = document.createElement("div");
         c.className = "fr-comment"; h.className = "fr-meta";
-        h.textContent = x.rate + "/5 · " + (x.client || "client unknown") + (x.fav && x.fav !== "none" ? " · fav " + x.fav.split(",").map(modName).join(", ") : "") + " · " + x.received_at.slice(0, 10) + " · " + x.source;
+        var st = document.createElement("span"); st.className = "st"; st.textContent = x.rate + "/5"; h.appendChild(st);
+        h.appendChild(document.createTextNode(" · " + (x.client || "client unknown") + (x.fav && x.fav !== "none" ? " · fav " + x.fav.split(",").map(modName).join(", ") : "") + " · " + x.received_at.slice(0, 10) + " · " + x.source));
         c.appendChild(h);
         [["Add", x.add_text], ["Change", x.chg_text]].forEach(function (p) {
           if (!p[1]) return;
